@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "X 连播",
+  "version": "1.0.0",
+  "description": "在 X 个人主页全屏浏览视频和照片，用方向键跨帖切换，可开启自动轮播和包含转推。",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["https://x.com/*", "https://twitter.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "X 连播设置",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["timeline.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["settings.js", "queue.js", "ui.js", "player.js", "profile.js"],
+      "css": ["controls.css", "player.css"],
+      "run_at": "document_start",
+      "world": "ISOLATED"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <title>X 连播设置</title>
+    <link rel="stylesheet" href="controls.css">
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body class="xr-ui">
+    <div class="popup-shell" id="popup-shell">
+      <header>
+        <img src="icons/128.png" width="32" height="32" alt="">
+        <h1>X 连播</h1>
+        <button id="help" type="button" title="快捷键" aria-label="快捷键" aria-haspopup="dialog" aria-expanded="false" aria-controls="keys-dialog"></button>
+      </header>
+      <main>
+        <section id="toggles"></section>
+        <section id="timer">
+          <h2>照片间隔</h2>
+          <div id="seconds" role="group" aria-label="照片间隔"></div>
+          <div class="custom-seconds">
+            <label for="custom-sec-input">自定义秒数</label>
+            <div class="stepper">
+              <button id="sec-dec" type="button" title="减少秒数" aria-label="减少秒数">−</button>
+              <input id="custom-sec-input" type="number" min="0.5" max="300" step="0.5" inputmode="decimal" aria-label="自定义轮播秒数">
+              <span class="unit">秒</span>
+              <button id="sec-inc" type="button" title="增加秒数" aria-label="增加秒数">+</button>
+            </div>
+          </div>
+        </section>
+        <section id="motion">
+          <h2 id="effect-heading">切换动效</h2>
+          <button id="effect-trigger" class="effect-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="effect-menu" aria-labelledby="effect-heading effect-value">
+            <span id="effect-value">柔和溶图</span>
+          </button>
+        </section>
+      </main>
+      <footer>在 X 主页放大视频或照片，按 <kbd>←</kbd> <kbd>→</kbd> 切换。</footer>
+    </div>
+    <div id="effect-menu" class="effect-menu" role="listbox" aria-labelledby="effect-heading" hidden></div>
+    <div id="keys-modal" class="keys-modal" hidden>
+      <div class="keys-backdrop" id="keys-backdrop"></div>
+      <div id="keys-dialog" class="keys-dialog" role="dialog" aria-modal="true" aria-labelledby="keys-title" tabindex="-1">
+        <div class="keys-head">
+          <h2 id="keys-title">快捷键</h2>
+          <button id="keys-close" class="keys-close" type="button" title="关闭" aria-label="关闭"></button>
+        </div>
+        <div id="keys" class="keys-body">
+          <div>上一条 / 下一条<span><kbd>←</kbd> <kbd>→</kbd></span></div>
+          <div>播放 / 暂停<kbd>空格</kbd></div>
+          <div>前后跳 5 秒<span><kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd></span></div>
+          <div>自动轮播<kbd>A</kbd></div>
+          <div>包含转推<kbd>R</kbd></div>
+          <div>切换动效<kbd>E</kbd></div>
+          <div>倍速调整<span><kbd>[</kbd> <kbd>]</kbd></span></div>
+          <div>静音 / 取消静音<kbd>M</kbd></div>
+          <div>照片缩放<kbd>Z</kbd></div>
+          <div>缩略图列表<kbd>L</kbd></div>
+          <div>打开原帖<kbd>O</kbd></div>
+          <div>切换全屏<kbd>F</kbd></div>
+          <div>退出播放<kbd>Esc</kbd></div>
+        </div>
+      </div>
+    </div>
+    <script src="settings.js"></script>
+    <script src="ui.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
